@@ -1,0 +1,48 @@
+@model IEnumerable<Patient>
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Patients</title>
+    <link rel="stylesheet" href="/css/site.css" />
+</head>
+<body>
+<div class="container">
+    <h1>Patients</h1>
+    <p><a href="/">Home</a> | <a href="/Patients/Create">Register Patient</a></p>
+
+    <form method="get">
+        <input type="text" name="search" value="@ViewBag.Search" placeholder="Search patients" />
+        <button type="submit">Search</button>
+    </form>
+
+    <table>
+        <thead>
+        <tr>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Phone</th>
+            <th>Gender</th>
+            <th>Actions</th>
+        </tr>
+        </thead>
+        <tbody>
+        @foreach (var patient in Model)
+        {
+            <tr>
+                <td>@patient.FullName</td>
+                <td>@patient.Email</td>
+                <td>@patient.PhoneNumber</td>
+                <td>@patient.Gender</td>
+                <td>
+                    <a href="/Patients/Details/@patient.PatientId">Details</a>
+                    <a href="/Patients/Edit/@patient.PatientId">Edit</a>
+                    <a href="/Patients/Delete/@patient.PatientId" onclick="return confirm('Delete this patient?')">Delete</a>
+                </td>
+            </tr>
+        }
+        </tbody>
+    </table>
+</div>
+</body>
+</html>

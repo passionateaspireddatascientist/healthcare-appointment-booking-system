@@ -1,0 +1,53 @@
+@model IEnumerable<Appointment>
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Appointments</title>
+    <link rel="stylesheet" href="/css/site.css" />
+</head>
+<body>
+<div class="container">
+    <h1>Appointments</h1>
+    <p><a href="/">Home</a> | <a href="/Appointments/Create">Book Appointment</a></p>
+
+    <form method="get">
+        <input type="date" name="appointmentDate" value="@ViewBag.AppointmentDate" />
+        <button type="submit">Filter</button>
+        <a href="/Appointments">Clear</a>
+    </form>
+
+    <table>
+        <thead>
+        <tr>
+            <th>Patient</th>
+            <th>Doctor</th>
+            <th>Department</th>
+            <th>Date</th>
+            <th>Time</th>
+            <th>Status</th>
+            <th>Actions</th>
+        </tr>
+        </thead>
+        <tbody>
+        @foreach (var appointment in Model)
+        {
+            <tr>
+                <td>@appointment.Patient?.FullName</td>
+                <td>@appointment.Doctor?.FullName</td>
+                <td>@appointment.Doctor?.Department?.DepartmentName</td>
+                <td>@appointment.AppointmentDate.ToString("yyyy-MM-dd")</td>
+                <td>@appointment.AppointmentTime</td>
+                <td>@appointment.Status</td>
+                <td>
+                    <a href="/Appointments/Details/@appointment.AppointmentId">Details</a>
+                    <a href="/Appointments/Edit/@appointment.AppointmentId">Edit</a>
+                    <a href="/Appointments/Cancel/@appointment.AppointmentId" onclick="return confirm('Cancel this appointment?')">Cancel</a>
+                </td>
+            </tr>
+        }
+        </tbody>
+    </table>
+</div>
+</body>
+</html>

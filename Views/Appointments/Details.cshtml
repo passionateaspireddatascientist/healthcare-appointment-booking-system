@@ -1,0 +1,22 @@
+@model Appointment
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Appointment Details</title>
+    <link rel="stylesheet" href="/css/site.css" />
+</head>
+<body>
+<div class="container">
+    <h1>Appointment Details</h1>
+    <p><strong>Patient:</strong> @Model.Patient?.FullName</p>
+    <p><strong>Doctor:</strong> @Model.Doctor?.FullName</p>
+    <p><strong>Department:</strong> @Model.Doctor?.Department?.DepartmentName</p>
+    <p><strong>Date:</strong> @Model.AppointmentDate.ToString("yyyy-MM-dd")</p>
+    <p><strong>Time:</strong> @Model.AppointmentTime</p>
+    <p><strong>Status:</strong> @Model.Status</p>
+    <p><strong>Reason:</strong> @Model.ReasonForVisit</p>
+    <p><a href="/Appointments">Back</a></p>
+</div>
+</body>
+</html>

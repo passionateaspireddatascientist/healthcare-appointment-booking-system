@@ -1,0 +1,46 @@
+@model Appointment
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Appointment</title>
+    <link rel="stylesheet" href="/css/site.css" />
+</head>
+<body>
+<div class="container">
+    <h1>Appointment Form</h1>
+
+    <form method="post">
+        @Html.AntiForgeryToken()
+        <input type="hidden" asp-for="AppointmentId" />
+
+        <div asp-validation-summary="All"></div>
+
+        <label>Patient</label>
+        <select asp-for="PatientId" asp-items="ViewBag.Patients"></select>
+
+        <label>Doctor</label>
+        <select asp-for="DoctorId" asp-items="ViewBag.Doctors"></select>
+
+        <label>Appointment Date</label>
+        <input asp-for="AppointmentDate" type="date" />
+
+        <label>Appointment Time</label>
+        <input asp-for="AppointmentTime" type="time" />
+
+        <label>Status</label>
+        <select asp-for="Status">
+            <option>Booked</option>
+            <option>Cancelled</option>
+            <option>Completed</option>
+        </select>
+
+        <label>Reason For Visit</label>
+        <textarea asp-for="ReasonForVisit"></textarea>
+
+        <button type="submit">Save</button>
+        <a href="/Appointments">Cancel</a>
+    </form>
+</div>
+</body>
+</html>

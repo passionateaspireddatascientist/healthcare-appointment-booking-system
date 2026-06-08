@@ -1,0 +1,43 @@
+@model Patient
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Patient</title>
+    <link rel="stylesheet" href="/css/site.css" />
+</head>
+<body>
+<div class="container">
+    <h1>Patient Form</h1>
+
+    <form method="post">
+        @Html.AntiForgeryToken()
+        <input type="hidden" asp-for="PatientId" />
+
+        <label>Full Name</label>
+        <input asp-for="FullName" />
+        <span asp-validation-for="FullName"></span>
+
+        <label>Email</label>
+        <input asp-for="Email" />
+        <span asp-validation-for="Email"></span>
+
+        <label>Phone Number</label>
+        <input asp-for="PhoneNumber" />
+        <span asp-validation-for="PhoneNumber"></span>
+
+        <label>Gender</label>
+        <input asp-for="Gender" />
+
+        <label>Date of Birth</label>
+        <input asp-for="DateOfBirth" type="date" />
+
+        <label>Address</label>
+        <textarea asp-for="Address"></textarea>
+
+        <button type="submit">Save</button>
+        <a href="/Patients">Cancel</a>
+    </form>
+</div>
+</body>
+</html>

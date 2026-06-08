@@ -1,0 +1,29 @@
+@model Department
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Department</title>
+    <link rel="stylesheet" href="/css/site.css" />
+</head>
+<body>
+<div class="container">
+    <h1>Department Form</h1>
+
+    <form method="post">
+        @Html.AntiForgeryToken()
+        <input type="hidden" asp-for="DepartmentId" />
+
+        <label>Department Name</label>
+        <input asp-for="DepartmentName" />
+        <span asp-validation-for="DepartmentName"></span>
+
+        <label>Description</label>
+        <textarea asp-for="Description"></textarea>
+
+        <button type="submit">Save</button>
+        <a href="/Departments">Cancel</a>
+    </form>
+</div>
+</body>
+</html>

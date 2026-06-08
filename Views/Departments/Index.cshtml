@@ -1,0 +1,38 @@
+@model IEnumerable<Department>
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Departments</title>
+    <link rel="stylesheet" href="/css/site.css" />
+</head>
+<body>
+<div class="container">
+    <h1>Departments</h1>
+    <p><a href="/">Home</a> | <a href="/Departments/Create">Add Department</a></p>
+
+    <table>
+        <thead>
+        <tr>
+            <th>Department</th>
+            <th>Description</th>
+            <th>Actions</th>
+        </tr>
+        </thead>
+        <tbody>
+        @foreach (var department in Model)
+        {
+            <tr>
+                <td>@department.DepartmentName</td>
+                <td>@department.Description</td>
+                <td>
+                    <a href="/Departments/Edit/@department.DepartmentId">Edit</a>
+                    <a href="/Departments/Delete/@department.DepartmentId" onclick="return confirm('Delete this department?')">Delete</a>
+                </td>
+            </tr>
+        }
+        </tbody>
+    </table>
+</div>
+</body>
+</html>

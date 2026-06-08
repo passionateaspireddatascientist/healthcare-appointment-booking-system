@@ -1,0 +1,47 @@
+@model IEnumerable<Doctor>
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Doctors</title>
+    <link rel="stylesheet" href="/css/site.css" />
+</head>
+<body>
+<div class="container">
+    <h1>Doctors</h1>
+    <p><a href="/">Home</a> | <a href="/Doctors/Create">Add Doctor</a></p>
+
+    <form method="get">
+        <input type="text" name="search" value="@ViewBag.Search" placeholder="Search doctors" />
+        <button type="submit">Search</button>
+    </form>
+
+    <table>
+        <thead>
+        <tr>
+            <th>Name</th>
+            <th>Department</th>
+            <th>Specialization</th>
+            <th>Availability</th>
+            <th>Actions</th>
+        </tr>
+        </thead>
+        <tbody>
+        @foreach (var doctor in Model)
+        {
+            <tr>
+                <td>@doctor.FullName</td>
+                <td>@doctor.Department?.DepartmentName</td>
+                <td>@doctor.Specialization</td>
+                <td>@doctor.AvailabilityStatus</td>
+                <td>
+                    <a href="/Doctors/Edit/@doctor.DoctorId">Edit</a>
+                    <a href="/Doctors/Delete/@doctor.DoctorId" onclick="return confirm('Delete this doctor?')">Delete</a>
+                </td>
+            </tr>
+        }
+        </tbody>
+    </table>
+</div>
+</body>
+</html>

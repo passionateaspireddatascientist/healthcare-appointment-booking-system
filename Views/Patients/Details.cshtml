@@ -1,0 +1,43 @@
+@model Patient
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Patient Details</title>
+    <link rel="stylesheet" href="/css/site.css" />
+</head>
+<body>
+<div class="container">
+    <h1>@Model.FullName</h1>
+    <p><strong>Email:</strong> @Model.Email</p>
+    <p><strong>Phone:</strong> @Model.PhoneNumber</p>
+    <p><strong>Gender:</strong> @Model.Gender</p>
+    <p><strong>Address:</strong> @Model.Address</p>
+
+    <h2>Appointments</h2>
+    <table>
+        <thead>
+        <tr>
+            <th>Doctor</th>
+            <th>Date</th>
+            <th>Time</th>
+            <th>Status</th>
+        </tr>
+        </thead>
+        <tbody>
+        @foreach (var appointment in Model.Appointments)
+        {
+            <tr>
+                <td>@appointment.Doctor?.FullName</td>
+                <td>@appointment.AppointmentDate.ToString("yyyy-MM-dd")</td>
+                <td>@appointment.AppointmentTime</td>
+                <td>@appointment.Status</td>
+            </tr>
+        }
+        </tbody>
+    </table>
+
+    <p><a href="/Patients">Back</a></p>
+</div>
+</body>
+</html>

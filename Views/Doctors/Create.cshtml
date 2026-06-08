@@ -1,0 +1,42 @@
+@model Doctor
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Doctor</title>
+    <link rel="stylesheet" href="/css/site.css" />
+</head>
+<body>
+<div class="container">
+    <h1>Doctor Form</h1>
+
+    <form method="post">
+        @Html.AntiForgeryToken()
+        <input type="hidden" asp-for="DoctorId" />
+
+        <label>Full Name</label>
+        <input asp-for="FullName" />
+        <span asp-validation-for="FullName"></span>
+
+        <label>Department</label>
+        <select asp-for="DepartmentId" asp-items="ViewBag.Departments"></select>
+
+        <label>Specialization</label>
+        <input asp-for="Specialization" />
+        <span asp-validation-for="Specialization"></span>
+
+        <label>Phone Number</label>
+        <input asp-for="PhoneNumber" />
+
+        <label>Availability Status</label>
+        <select asp-for="AvailabilityStatus">
+            <option>Available</option>
+            <option>Unavailable</option>
+        </select>
+
+        <button type="submit">Save</button>
+        <a href="/Doctors">Cancel</a>
+    </form>
+</div>
+</body>
+</html>
