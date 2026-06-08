@@ -65,6 +65,4 @@ Edit `appsettings.json`:
 | `/Appointments` | Manage appointments |
 | `/Appointments/Create` | Book appointment |
 
-## Resume Description
 
-Developed a Healthcare Appointment Booking System using ASP.NET MVC, C#, SQL Server, Entity Framework, LINQ, HTML, and CSS. Implemented patient registration, doctor management, department management, appointment booking, appointment cancellation, date filtering, duplicate appointment validation, form validation, and CRUD operations.
